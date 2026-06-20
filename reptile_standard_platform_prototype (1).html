@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파충규격 | ReptileStandard — 한국 파충류 사육 표준 플랫폼</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Supabase Client (for prototype) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+
+        :root {
+            --teal-800: #0f766e;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .max-w-screen-2xl { max-width: 1536px; margin-left: auto; margin-right: auto; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .px-8 { padding-left: 2rem; padding-right: 2rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .pt-16 { padding-top: 4rem; }
+        .pb-20 { padding-bottom: 5rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .p-9 { padding: 2.25rem; }
+
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .items-end { align-items: flex-end; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        .gap-x-2 { column-gap: 0.5rem; }
+        .gap-x-3 { column-gap: 0.75rem; }
+        .gap-x-4 { column-gap: 1rem; }
+        .gap-x-8 { column-gap: 2rem; }
+
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        /* Typography */
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-6xl { font-size: 3.75rem; line-height: 1; }
+        .text-7xl { font-size: 4.5rem; line-height: 1; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .font-bold { font-weight: 700; }
+        .font-semibold { font-weight: 600; }
+        .font-medium { font-weight: 500; }
+        .tracking-tighter { letter-spacing: -0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-none { line-height: 1; }
+
+        /* Colors & Background */
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-teal-800 { background-color: #0f766e; }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-orange-100 { background-color: #ffedd5; }
+        .bg-blue-100 { background-color: #dbeafe; }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-slate-900 { background-color: #0f172a; }
+
+        .text-white { color: #ffffff; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-500 { color: #64748b; }
+        .text-teal-700 { color: #0f766e; }
+        .text-teal-600 { color: #14b8a6; }
+        .text-teal-200 { color: #99f6e4; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-emerald-400 { color: #34d399; }
+        .text-emerald-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-orange-600 { color: #ea580c; }
+        .text-blue-600 { color: #2563eb; }
+        .text-amber-700 { color: #b45309; }
+
+        .border { border-width: 1px; border-style: solid; }
+        .border-b { border-bottom-width: 1px; }
+        .border-y { border-top-width: 1px; border-bottom-width: 1px; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-white\/30 { border-color: rgba(255,255,255,0.3); }
+        .border-white\/60 { border-color: rgba(255,255,255,0.6); }
+        .border-white\/70 { border-color: rgba(255,255,255,0.7); }
+
+        /* Rounded & Effects */
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .overflow-hidden { overflow: hidden; }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+
+        .sticky { position: sticky; }
+        .top-0 { top: 0; }
+        .z-50 { z-index: 50; }
+        .z-\[100\] { z-index: 100; }
+        .z-\[200\] { z-index: 200; }
+
+        .inline-flex { display: inline-flex; }
+        .hidden { display: none; }
+
+        /* Interactive */
+        .card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                       box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .post-card {
+            transition: all 0.2s ease;
+        }
+
+        button {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        button:hover { transform: translateY(-1px); }
+        button:active { transform: scale(0.985); }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f766e 0%, #134e4b 100%);
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .nav-active {
+            color: #0f766e;
+            border-bottom: 2px solid #0f766e;
+        }
+
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        input, select {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-teal-800 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-lizard text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tighter">파충규격</span>
+                        <span class="text-xs text-teal-600 font-medium block -mt-1">ReptileStandard</span>
+                    </div>
+                </div>
+                
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#community" class="hover:text-teal-700 transition-colors">커뮤니티</a>
+                    <a href="#standards" class="hover:text-teal-700 transition-colors">사육 표준 데이터</a>
+                    <a href="#market" class="hover:text-teal-700 transition-colors">용품 마켓</a>
+                    <a href="#discussion" class="hover:text-teal-700 transition-colors">실시간 토론</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <button onclick="showLoginModal()" 
+                            class="px-5 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50 rounded-3xl transition-colors">
+                        로그인
+                    </button>
+                    <button onclick="showSignupModal()" 
+                            class="px-6 py-2.5 bg-teal-800 hover:bg-teal-900 text-white text-sm font-bold rounded-3xl transition-all active:scale-[0.985]">
+                        회원가입
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-16 pb-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-3xl text-sm mb-6">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="font-medium">2026년 6월 베타 오픈 • 3,200명 사육자 참여 중</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none mb-6">
+                    파충류 사육,<br>
+                    이제 <span class="text-emerald-300">표준</span>이 필요합니다.
+                </h1>
+                
+                <p class="text-2xl text-teal-100 max-w-lg mb-8">
+                    규격화된 사육 정보와 데이터로<br>
+                    모든 파충류 사육자의 실패를 줄입니다.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="document.getElementById('community').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-9 py-4 bg-white text-teal-800 font-bold text-lg rounded-3xl flex items-center justify-center gap-x-3 hover:bg-amber-50 active:scale-[0.985] transition-all">
+                        <span>커뮤니티 둘러보기</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="showEarlyAccessModal()" 
+                            class="px-9 py-4 border-2 border-white/70 hover:bg-white/10 text-lg font-semibold rounded-3xl flex items-center justify-center gap-x-3 transition-all">
+                        <span>얼리 액세스 신청</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 mt-10 text-sm">
+                    <div>
+                        <div class="font-mono text-3xl font-bold">3,247</div>
+                        <div class="text-teal-200 text-xs tracking-widest">ACTIVE BREEDERS</div>
+                    </div>
+                    <div>
+                        <div class="font-mono text-3xl font-bold">1,892</div>
+                        <div class="text-teal-200 text-xs tracking-widest">STANDARDIZED GUIDES</div>
+                    </div>
+                    <div>
+                        <div class="font-mono text-3xl font-bold">94%</div>
+                        <div class="text-teal-200 text-xs tracking-widest">SATISFACTION</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problem & Solution -->
+    <section class="max-w-screen-2xl mx-auto px-8 py-16 border-b border-slate-200">
+        <div class="grid md:grid-cols-2 gap-16">
+            <!-- Problem -->
+            <div>
+                <div class="text-red-600 text-sm font-bold tracking-[1px] mb-3">THE PROBLEM</div>
+                <h2 class="section-header mb-6">파충류 사육 정보의<br>무질서한 현실</h2>
+                <div class="space-y-5 text-lg text-slate-600">
+                    <p>• 인터넷에 떠도는 정보의 70% 이상이 상충하거나 오류가 있습니다.</p>
+                    <p>• 온도·습도·먹이·사육장 크기 기준이 사육자마다 제각각입니다.</p>
+                    <p>• 초보 사육자의 실패율이 높고, 동물 학대·질병으로 이어지는 경우가 빈번합니다.</p>
+                </div>
+            </div>
+            
+            <!-- Solution -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-9">
+                <div class="text-emerald-600 text-sm font-bold tracking-[1px] mb-3">OUR SOLUTION</div>
+                <h2 class="section-header mb-6">파충규격 플랫폼</h2>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 bg-emerald-100 text-emerald-700 rounded-2xl flex-shrink-0 flex items-center justify-center font-bold">01</div>
+                        <div>
+                            <div class="font-semibold">커뮤니티 기반 표준 데이터 구축</div>
+                            <div class="text-slate-600">사육자들이 직접 검증하고 합의한 표준 가이드라인</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 bg-emerald-100 text-emerald-700 rounded-2xl flex-shrink-0 flex items-center justify-center font-bold">02</div>
+                        <div>
+                            <div class="font-semibold">실시간 토론 + 전문가 검증</div>
+                            <div class="text-slate-600">현직 사육 전문가와 수의사의 검증 시스템</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 bg-emerald-100 text-emerald-700 rounded-2xl flex-shrink-0 flex items-center justify-center font-bold">03</div>
+                        <div>
+                            <div class="font-semibold">신뢰할 수 있는 용품 연결</div>
+                            <div class="text-slate-600">검증된 사육장·사료·용품만 판매·광고</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Feed -->
+    <section id="community" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <div class="text-teal-600 text-sm font-bold tracking-widest">COMMUNITY</div>
+                <h2 class="section-header">실시간 사육자 커뮤니티</h2>
+            </div>
+            
+            <!-- 온라인 상태 표시 (Presence) -->
+            <div class="flex items-center gap-x-2 text-sm">
+                <div onclick="showOnlineUsersModal()" class="flex items-center gap-x-1.5 px-4 py-2 bg-emerald-100 hover:bg-emerald-200 cursor-pointer text-emerald-700 rounded-3xl transition-colors">
+                    <i class="fa-solid fa-circle text-emerald-500 animate-pulse"></i>
+                    <span class="font-semibold"><span id="online-count">0</span>명 접속 중</span>
+                </div>
+            </div>
+
+            <button onclick="showCreatePostModal()" 
+                    class="px-6 py-3 bg-teal-800 text-white font-semibold rounded-3xl flex items-center gap-x-2 hover:bg-teal-900 transition-all">
+                <i class="fa-solid fa-plus"></i>
+                <span>게시글 작성</span>
+            </button>
+        </div>
+        
+        <!-- Posts -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Post 1 -->
+            <div class="post-card bg-white border border-slate-200 rounded-3xl p-6 card">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <div class="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-user text-orange-600"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold">김파충 <span class="text-xs text-slate-400">· 2시간 전</span></div>
+                        <div class="text-xs text-teal-600">볼파이톤 사육 4년차</div>
+                    </div>
+                </div>
+                <div class="font-semibold mb-2">볼파이톤 신생아 사육 온도 26~28도 vs 28~30도 논쟁 정리</div>
+                <p class="text-sm text-slate-600 line-clamp-3">최근 많은 분들이 신생아 온도 범위에 대해 의견이 갈리는데, 저희 농장 데이터와 해외 논문 기반으로 정리했습니다. 실제로 27.5도에서 성장률이 가장 좋았습니다...</p>
+                
+                <div class="flex items-center justify-between mt-5 pt-4 border-t text-sm">
+                    <div class="flex items-center gap-x-4 text-slate-500">
+                        <button onclick="likePost(this)" class="flex items-center gap-x-1.5 hover:text-red-500 transition-colors">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="like-count">142</span>
+                        </button>
+                        <button onclick="showComments(this)" class="flex items-center gap-x-1.5 hover:text-teal-600 transition-colors">
+                            <i class="fa-solid fa-comment"></i>
+                            <span>38</span>
+                        </button>
+                    </div>
+                    <div class="text-xs px-3 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">전문가 검증 완료</div>
+                </div>
+            </div>
+            
+            <!-- Post 2 -->
+            <div class="post-card bg-white border border-slate-200 rounded-3xl p-6 card">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-user text-blue-600"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold">박이구아나 <span class="text-xs text-slate-400">· 어제</span></div>
+                        <div class="text-xs text-teal-600">그린이구아나 사육 7년차</div>
+                    </div>
+                </div>
+                <div class="font-semibold mb-2">성체 이구아나 사육장 최소 크기 기준 제안</div>
+                <p class="text-sm text-slate-600 line-clamp-3">현재 많은 사육자들이 사용하는 사육장 크기가 실제로 동물 복지에 충분한지 의문입니다. 해외 기준과 비교하여 새로운 최소 기준을 제안합니다.</p>
+                
+                <div class="flex items-center justify-between mt-5 pt-4 border-t text-sm">
+                    <div class="flex items-center gap-x-4 text-slate-500">
+                        <button onclick="likePost(this)" class="flex items-center gap-x-1.5 hover:text-red-500 transition-colors">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="like-count">89</span>
+                        </button>
+                        <button onclick="showComments(this)" class="flex items-center gap-x-1.5 hover:text-teal-600 transition-colors">
+                            <i class="fa-solid fa-comment"></i>
+                            <span>27</span>
+                        </button>
+                    </div>
+                    <div class="text-xs px-3 py-1 bg-amber-100 text-amber-700 rounded-2xl font-medium">토론 진행 중</div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Real-time Discussion -->
+    <section id="discussion" class="bg-white border-y border-slate-200 py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <div class="text-teal-600 text-sm font-bold tracking-widest">LIVE DISCUSSION</div>
+                    <h2 class="section-header">실시간 파충류 사육 토론장</h2>
+                </div>
+                <div class="flex items-center gap-x-2 text-sm">
+                    <div class="px-4 py-2 bg-emerald-100 text-emerald-700 rounded-3xl flex items-center gap-x-2">
+                        <i class="fa-solid fa-circle text-emerald-500 animate-pulse"></i>
+                        <span class="font-semibold">142명 접속 중</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900 text-white rounded-3xl p-8 font-mono text-sm max-w-4xl">
+                <div class="flex items-center gap-x-3 mb-4 text-emerald-400">
+                    <i class="fa-solid fa-headset"></i>
+                    <span class="font-bold">실시간 채팅 (데모)</span>
+                </div>
+                <div class="space-y-4 text-emerald-300">
+                    <div><span class="text-emerald-500">[레오파드게코러버]</span> 오늘 아침에 레오파드게코가 먹이를 거부하는데 온도가 문제일까요?</div>
+                    <div><span class="text-emerald-500">[볼파이톤전문가]</span> 현재 사육장 온도와 습도 알려주시면 정확히 알려드릴게요.</div>
+                    <div><span class="text-emerald-500">[초보사육자22]</span> 27도에 습도 60%인데... 조언 부탁드려요!</div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/20 flex">
+                    <input id="chatInput" type="text" placeholder="메시지를 입력하세요 (로그인 필요)" 
+                           class="flex-1 bg-white/10 border border-white/30 rounded-3xl px-5 py-3 text-sm focus:outline-none placeholder:text-white/50"
+                           onkeypress="if(event.key === 'Enter') sendChatMessageFromInput()">
+                    <button onclick="sendChatMessageFromInput()" class="ml-3 px-6 bg-emerald-500 hover:bg-emerald-600 rounded-3xl font-bold text-sm">전송</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace -->
+    <section id="market" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <div class="text-teal-600 text-sm font-bold tracking-widest">MARKETPLACE</div>
+                <h2 class="section-header">검증된 파충류 용품 마켓</h2>
+            </div>
+            <a href="#" class="text-sm font-semibold text-teal-700 flex items-center gap-x-2">전체 보기 <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Product 1 -->
+            <div class="card bg-white border border-slate-200 rounded-3xl overflow-hidden">
+                <div class="h-48 bg-slate-100 flex items-center justify-center">
+                    <i class="fa-solid fa-box text-6xl text-slate-300"></i>
+                </div>
+                <div class="p-5">
+                    <div class="font-semibold">파충규격 추천 테라리움 (60x45x60)</div>
+                    <div class="text-sm text-slate-500 mt-1">볼파이톤·레오파드게코 최적화</div>
+                    <div class="flex items-baseline justify-between mt-4">
+                        <div>
+                            <span class="text-2xl font-bold">189,000</span>
+                            <span class="text-sm text-slate-500">원</span>
+                        </div>
+                        <button onclick="simulatePurchase(this)" 
+                                class="px-5 py-2 text-xs font-bold bg-teal-800 text-white rounded-2xl">구매하기</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="card bg-white border border-slate-200 rounded-3xl overflow-hidden">
+                <div class="h-48 bg-slate-100 flex items-center justify-center">
+                    <i class="fa-solid fa-box text-6xl text-slate-300"></i>
+                </div>
+                <div class="p-5">
+                    <div class="font-semibold">파충규격 배합사료 (성체용) 1kg</div>
+                    <div class="text-sm text-slate-500 mt-1">자사 개발 · 영양 균형 최적화</div>
+                    <div class="flex items-baseline justify-between mt-4">
+                        <div>
+                            <span class="text-2xl font-bold">42,000</span>
+                            <span class="text-sm text-slate-500">원</span>
+                        </div>
+                        <button onclick="simulatePurchase(this)" 
+                                class="px-5 py-2 text-xs font-bold bg-teal-800 text-white rounded-2xl">구매하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="bg-teal-800 text-white py-16">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center">
+            <h2 class="text-4xl font-bold tracking-tighter mb-4">지금 시작하세요</h2>
+            <p class="text-teal-200 max-w-md mx-auto mb-8">파충류 사육의 표준을 함께 만들어갈 사육자 여러분을 기다립니다.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showEarlyAccessModal()" 
+                        class="px-10 py-4 bg-white text-teal-800 font-bold text-lg rounded-3xl">얼리 액세스 신청하기</button>
+                <button onclick="showInvestmentModal()" 
+                        class="px-10 py-4 border border-white/60 hover:bg-white/10 font-semibold rounded-3xl">투자 문의하기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" onclick="if (event.target.id === 'loginModal') hideLoginModal()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl w-full max-w-md p-8">
+            <h3 class="text-2xl font-bold mb-6">로그인</h3>
+            <div class="space-y-4">
+                <input type="email" placeholder="이메일 주소" class="w-full border border-slate-300 rounded-2xl px-5 py-4">
+                <input type="password" placeholder="비밀번호" class="w-full border border-slate-300 rounded-2xl px-5 py-4">
+                <button class="w-full py-4 bg-teal-800 text-white font-bold rounded-3xl">로그인</button>
+            </div>
+            <div class="text-center mt-5 text-sm text-slate-500">아직 회원이 아니신가요? <span onclick="hideLoginModal(); showSignupModal()" class="text-teal-700 font-semibold cursor-pointer">회원가입</span></div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" onclick="if (event.target.id === 'signupModal') hideSignupModal()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl w-full max-w-md p-8">
+            <h3 class="text-2xl font-bold mb-6">회원가입</h3>
+            <div class="space-y-4">
+                <input type="text" placeholder="닉네임 (사육 경력 표시 가능)" class="w-full border border-slate-300 rounded-2xl px-5 py-4">
+                <input type="email" placeholder="이메일" class="w-full border border-slate-300 rounded-2xl px-5 py-4">
+                <input type="password" placeholder="비밀번호" class="w-full border border-slate-300 rounded-2xl px-5 py-4">
+                <div class="text-xs text-slate-500">사육 중인 파충류 종류를 알려주시면 더 맞춤화된 정보를 제공합니다.</div>
+                <button class="w-full py-4 bg-teal-800 text-white font-bold rounded-3xl">가입하고 시작하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Early Access Modal -->
+    <div id="earlyAccessModal" onclick="if (event.target.id === 'earlyAccessModal') hideEarlyAccessModal()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl w-full max-w-lg p-8">
+            <h3 class="text-2xl font-bold mb-2">얼리 액세스 신청</h3>
+            <p class="text-slate-600 mb-6">베타 테스터로 참여하시면 6개월간 무료 이용 + 자사 사료 샘플 증정</p>
+            
+            <div class="space-y-4">
+                <input type="text" placeholder="이름" class="w-full border border-slate-300 rounded-2xl px-5 py-3.5">
+                <input type="email" placeholder="이메일" class="w-full border border-slate-300 rounded-2xl px-5 py-3.5">
+                <select class="w-full border border-slate-300 rounded-2xl px-5 py-3.5">
+                    <option>주로 사육하는 파충류 종류</option>
+                    <option>볼파이톤 / 파이톤</option>
+                    <option>레오파드게코</option>
+                    <option>이구아나</option>
+                    <option>기타 도마뱀</option>
+                    <option>거북이</option>
+                    <option>혼합 사육</option>
+                </select>
+                <button onclick="submitEarlyAccess()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-3xl">신청하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initTailwind() {
+            // Tailwind Play CDN is used for rapid prototyping.
+            // For production deployment we recommend installing Tailwind via CLI/PostCSS.
+        }
+        
+        async function likePost(element) {
+            const postCard = element.closest('.post-card');
+            const postId = postCard.dataset.postId || 'demo-' + Date.now(); // 실제로는 post id 필요
+            
+            if (supabase) {
+                const success = await toggleLike(postId);
+                if (success) {
+                    const countEl = element.querySelector('.like-count');
+                    let count = parseInt(countEl.textContent);
+                    countEl.textContent = count + 1;
+                    element.style.color = '#ef4444';
+                    setTimeout(() => element.style.color = '', 800);
+                }
+            } else {
+                // 데모 모드
+                const countEl = element.querySelector('.like-count');
+                let count = parseInt(countEl.textContent);
+                countEl.textContent = count + 1;
+                element.style.color = '#ef4444';
+                setTimeout(() => element.style.color = '', 800);
+            }
+        }
+        
+        function showComments(element) {
+            alert('댓글 기능은 실제 프로토타입에서 구현됩니다.\n(Supabase 또는 Firebase 연동 추천)');
+        }
+        
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+        function hideLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function showSignupModal() {
+            document.getElementById('signupModal').classList.remove('hidden');
+            document.getElementById('signupModal').classList.add('flex');
+        }
+        function hideSignupModal() {
+            const modal = document.getElementById('signupModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Supabase 로그인 처리
+        async function handleSupabaseLogin() {
+            const email = prompt('이메일을 입력하세요:');
+            const password = prompt('비밀번호를 입력하세요:');
+            if (!email || !password) return;
+
+            const { data, error } = await supabaseLogin(email, password);
+            if (error) {
+                alert('로그인 실패: ' + error.message);
+            } else {
+                alert('로그인 성공! 환영합니다.');
+                hideLoginModal();
+            }
+        }
+
+        // Supabase 회원가입 처리
+        async function handleSupabaseSignup() {
+            const email = prompt('이메일을 입력하세요:');
+            const password = prompt('비밀번호를 입력하세요:');
+            const nickname = prompt('닉네임을 입력하세요:');
+            if (!email || !password || !nickname) return;
+
+            const { data, error } = await supabaseSignUp(email, password, nickname);
+            if (error) {
+                alert('회원가입 실패: ' + error.message);
+            } else {
+                alert('회원가입 성공! 이메일 확인 후 로그인하세요.');
+                hideSignupModal();
+            }
+        }
+        
+        function showEarlyAccessModal() {
+            document.getElementById('earlyAccessModal').classList.remove('hidden');
+            document.getElementById('earlyAccessModal').classList.add('flex');
+        }
+        function hideEarlyAccessModal() {
+            const modal = document.getElementById('earlyAccessModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function submitEarlyAccess() {
+            const modal = document.getElementById('earlyAccessModal');
+            modal.innerHTML = `
+                <div class="bg-white rounded-3xl w-full max-w-lg p-8 text-center">
+                    <i class="fa-solid fa-check-circle text-emerald-500 text-6xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">신청이 완료되었습니다!</h3>
+                    <p class="text-slate-600">24시간 내에 이메일로 베타 초대 링크를 보내드립니다.<br>파충규격 팀이 곧 연락드리겠습니다.</p>
+                    <button onclick="location.reload()" class="mt-6 px-8 py-3 bg-teal-800 text-white rounded-3xl font-semibold">확인</button>
+                </div>
+            `;
+        }
+        
+        function simulatePurchase(element) {
+            const originalText = element.textContent;
+            element.textContent = '결제 진행 중...';
+            element.disabled = true;
+            
+            setTimeout(() => {
+                element.textContent = '결제 완료!';
+                element.style.backgroundColor = '#10b981';
+                
+                setTimeout(() => {
+                    alert('실제 서비스에서는 Toss Payments 또는 Stripe 연동으로 안전한 결제가 진행됩니다.\n(1인 창업자도 쉽게 연동 가능)');
+                    element.textContent = originalText;
+                    element.style.backgroundColor = '';
+                    element.disabled = false;
+                }, 1800);
+            }, 1400);
+        }
+        
+        function showCreatePostModal() {
+            if (!supabaseClient) {
+                alert('Supabase가 연결되지 않았습니다. 키를 먼저 입력해주세요.');
+                return;
+            }
+
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black/60 flex items-center justify-center z-[200] p-4" onclick="this.remove()">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl w-full max-w-lg p-8">
+                        <h3 class="text-2xl font-bold mb-6">새 게시글 작성</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">제목</label>
+                                <input id="postTitle" type="text" class="w-full border border-slate-300 rounded-2xl px-5 py-3" placeholder="예: 볼파이톤 신생아 온도 범위 정리">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">내용</label>
+                                <textarea id="postContent" rows="6" class="w-full border border-slate-300 rounded-2xl px-5 py-3" placeholder="사육 경험과 데이터를 공유해주세요..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">카테고리</label>
+                                <select id="postCategory" class="w-full border border-slate-300 rounded-2xl px-5 py-3">
+                                    <option value="general">일반 사육 팁</option>
+                                    <option value="standard">표준 데이터 제안</option>
+                                    <option value="question">질문</option>
+                                    <option value="review">용품 리뷰</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3 mt-8">
+                            <button onclick="this.closest('.fixed').remove()" 
+                                    class="flex-1 py-4 border border-slate-300 rounded-3xl font-semibold">취소</button>
+                            <button onclick="submitNewPost(this)" 
+                                    class="flex-1 py-4 bg-teal-800 text-white font-bold rounded-3xl">게시하기</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        async function submitNewPost(buttonElement) {
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+            const category = document.getElementById('postCategory').value;
+
+            if (!title || !content) {
+                alert('제목과 내용을 모두 입력해주세요.');
+                return;
+            }
+
+            buttonElement.disabled = true;
+            buttonElement.textContent = '등록 중...';
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) {
+                alert('로그인이 필요합니다.');
+                buttonElement.closest('.fixed').remove();
+                showLoginModal();
+                return;
+            }
+
+            const { error } = await supabaseClient.from('posts').insert({
+                user_id: user.id,
+                title: title,
+                content: content,
+                category: category
+            });
+
+            if (error) {
+                alert('게시글 등록 실패: ' + error.message);
+            } else {
+                alert('게시글이 등록되었습니다! (실시간으로 다른 사용자에게도 표시됩니다)');
+                buttonElement.closest('.fixed').remove();
+            }
+
+            buttonElement.disabled = false;
+            buttonElement.textContent = '게시하기';
+        }
+        
+        function showInvestmentModal() {
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black/70 flex items-center justify-center z-[200] p-4" onclick="this.remove()">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-lg w-full p-8">
+                        <h3 class="text-2xl font-bold mb-4">투자 유치 문의</h3>
+                        <p class="text-slate-600 mb-6">파충규격은 1인 창업가의 MVP 단계 프로젝트입니다.<br>커뮤니티 검증 후 시드 라운드를 준비 중입니다.</p>
+                        
+                        <div class="bg-slate-50 rounded-2xl p-5 text-sm space-y-3 mb-6">
+                            <div class="flex justify-between"><span class="text-slate-500">현재 단계</span> <span class="font-semibold">MVP 프로토타입 완료</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">목표</span> <span class="font-semibold">2026년 하반기 베타 오픈</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">필요 자금</span> <span class="font-semibold">개발 + 마케팅 1.5억 원</span></div>
+                        </div>
+                        
+                        <button onclick="alert('실제 서비스에서는 투자 제안서(Pitch Deck) 다운로드 및 미팅 신청이 가능합니다.'); this.closest('.fixed').remove()" 
+                                class="w-full py-4 bg-teal-800 text-white font-bold rounded-3xl">투자 제안서 요청하기</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        // Keyboard support
+        function initKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                    e.preventDefault();
+                    const firstPost = document.querySelector('.post-card');
+                    if (firstPost) firstPost.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        }
+        
+        // ============================================
+        // Supabase 연동 설정 (여기에 본인 키를 입력하세요)
+        // ============================================
+        let supabaseClient = null;
+        const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';      // ← 여기 수정
+        const SUPABASE_ANON_KEY = 'YOUR-ANON-KEY';                    // ← 여기 수정
+
+        function initSupabase() {
+            if (SUPABASE_URL.includes('YOUR-PROJECT') || SUPABASE_ANON_KEY.includes('YOUR-ANON')) {
+                console.warn('%c[Supabase] 키가 설정되지 않았습니다. 데모 모드로 동작합니다.', 'color:orange');
+                return null;
+            }
+            try {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                console.log('%c[Supabase] 연결 성공', 'color:#10b981');
+                return supabaseClient;
+            } catch (e) {
+                console.error('Supabase 초기화 실패:', e);
+                return null;
+            }
+        }
+
+        // ============================================
+        // Supabase 연동 함수들
+        // ============================================
+
+        async function supabaseLogin(email, password) {
+            if (!supabaseClient) return { error: 'Supabase가 연결되지 않았습니다.' };
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            return { data, error };
+        }
+
+        async function supabaseSignUp(email, password, nickname) {
+            if (!supabaseClient) return { error: 'Supabase가 연결되지 않았습니다.' };
+            const { data, error } = await supabaseClient.auth.signUp({ 
+                email, 
+                password,
+                options: { data: { nickname } }
+            });
+            return { data, error };
+        }
+
+        async function loadPostsFromSupabase() {
+            if (!supabaseClient) return null;
+            const { data, error } = await supabase
+                .from('posts')
+                .select('*, profiles(nickname)')
+                .order('created_at', { ascending: false })
+                .limit(6);
+            
+            if (error) {
+                console.error('게시글 로드 실패:', error);
+                return null;
+            }
+            return data;
+        }
+
+        async function toggleLike(postId) {
+            if (!supabaseClient) return false;
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) {
+                alert('로그인이 필요합니다.');
+                showLoginModal();
+                return false;
+            }
+
+            // 기존 좋아요 확인
+            const { data: existing } = await supabase
+                .from('reactions')
+                .select('id')
+                .eq('post_id', postId)
+                .eq('user_id', user.id)
+                .single();
+
+            if (existing) {
+                // 좋아요 취소
+                await supabaseClient.from('reactions').delete().eq('id', existing.id);
+            } else {
+                // 좋아요 추가
+                await supabaseClient.from('reactions').insert({ post_id: postId, user_id: user.id });
+            }
+            return true;
+        }
+
+        async function sendChatMessage(content, channel = 'general') {
+            if (!supabaseClient) {
+                alert('Supabase가 연결되지 않았습니다. (데모 모드)');
+                return false;
+            }
+            const success = await sendChatMessageToSupabase(content, channel);
+            return success;
+        }
+
+        async function sendChatMessageToSupabase(content, channel = 'general') {
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) {
+                alert('로그인이 필요합니다.');
+                showLoginModal();
+                return false;
+            }
+            const { error } = await supabaseClient.from('chat_messages').insert({
+                user_id: user.id,
+                content: content,
+                channel: channel
+            });
+            if (!error) {
+                // 메시지 전송 성공 시 UI에 바로 표시 (간단 데모)
+                const chatArea = document.querySelector('#discussion .bg-slate-900');
+                if (chatArea) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.innerHTML = `<span class="text-emerald-500">[나]</span> ${content}`;
+                    chatArea.appendChild(msgDiv);
+                }
+            }
+            return !error;
+        }
+
+        function sendChatMessageFromInput() {
+            const input = document.getElementById('chatInput');
+            if (!input || !input.value.trim()) return;
+            sendChatMessage(input.value.trim());
+            input.value = '';
+        }
+
+        // ============================================
+        // Supabase 실시간 구독 설정
+        // ============================================
+        let presenceChannel = null;
+
+        function setupRealtimeSubscriptions() {
+            if (!supabaseClient) return;
+
+            console.log('%c[Realtime] 실시간 구독 시작', 'color:#3b82f6');
+
+            // 1. 실시간 채팅 구독
+            const chatChannel = supabaseClient
+                .channel('realtime-chat')
+                .on('postgres_changes', 
+                    { 
+                        event: 'INSERT', 
+                        schema: 'public', 
+                        table: 'chat_messages',
+                        filter: 'channel=eq.general' 
+                    }, 
+                    (payload) => {
+                        appendRealtimeChatMessage(payload.new);
+                    }
+                )
+                .subscribe();
+
+            // 2. 새 게시글 실시간 추가
+            const postsChannel = supabaseClient
+                .channel('realtime-posts')
+                .on('postgres_changes', 
+                    { event: 'INSERT', schema: 'public', table: 'posts' }, 
+                    (payload) => {
+                        appendNewPost(payload.new);
+                    }
+                )
+                .subscribe();
+
+            // 3. 좋아요 수 실시간 반영
+            const reactionChannel = supabaseClient
+                .channel('realtime-reactions')
+                .on('postgres_changes', 
+                    { event: '*', schema: 'public', table: 'reactions' }, 
+                    async (payload) => {
+                        const postId = payload.new?.post_id || payload.old?.post_id;
+                        if (!postId) return;
+
+                        const { count } = await supabaseClient
+                            .from('reactions')
+                            .select('*', { count: 'exact', head: true })
+                            .eq('post_id', postId);
+
+                        updatePostLikeCount(postId, count || 0);
+                    }
+                )
+                .subscribe();
+
+            // 4. Presence (온라인 상태) - 실제 Supabase Presence
+            setupPresence();
+
+            // 페이지 종료 시 채널 정리
+            window.addEventListener('beforeunload', () => {
+                supabaseClient.removeChannel(chatChannel);
+                supabaseClient.removeChannel(reactionChannel);
+                supabaseClient.removeChannel(postsChannel);
+                if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
+            });
+        }
+
+        // Supabase Presence를 이용한 온라인 상태
+        async function setupPresence() {
+            if (!supabaseClient) return;
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            const userInfo = {
+                user_id: user?.id || 'anonymous',
+                nickname: user?.user_metadata?.nickname || '익명 사육자',
+                online_at: new Date().toISOString()
+            };
+
+            presenceChannel = supabaseClient.channel('online-users', {
+                config: { presence: { key: userInfo.user_id } }
+            });
+
+            presenceChannel
+                .on('presence', { event: 'sync' }, () => {
+                    const state = presenceChannel.presenceState();
+                    const onlineUsers = Object.values(state).flat();
+                    updateOnlineCount(onlineUsers.length);
+                })
+                .on('presence', { event: 'join' }, ({ key, newPresences }) => {
+                    console.log('User joined:', newPresences);
+                })
+                .on('presence', { event: 'leave' }, ({ key, leftPresences }) => {
+                    console.log('User left:', leftPresences);
+                })
+                .subscribe(async (status) => {
+                    if (status === 'SUBSCRIBED') {
+                        await presenceChannel.track(userInfo);
+                    }
+                });
+        }
+
+        function updateOnlineCount(count) {
+            const el = document.getElementById('online-count');
+            if (el) el.textContent = count;
+        }
+
+        function showOnlineUsersModal() {
+            if (!presenceChannel) {
+                alert('Presence가 아직 활성화되지 않았습니다.');
+                return;
+            }
+
+            const state = presenceChannel.presenceState();
+            const users = Object.values(state).flat();
+
+            let html = '<div class="fixed inset-0 bg-black/60 flex items-center justify-center z-[200] p-4" onclick="this.remove()">';
+            html += '<div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl w-full max-w-md p-8">';
+            html += '<h3 class="text-xl font-bold mb-4">현재 접속 중인 사육자</h3>';
+
+            if (users.length === 0) {
+                html += '<p class="text-slate-500">아직 접속 중인 사용자가 없습니다.</p>';
+            } else {
+                html += '<div class="space-y-3 max-h-80 overflow-auto">';
+                users.forEach(u => {
+                    html += `
+                        <div class="flex items-center gap-x-3 p-3 bg-slate-50 rounded-2xl">
+                            <div class="w-9 h-9 bg-emerald-100 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-user text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">${u.nickname || '익명'}</div>
+                                <div class="text-xs text-emerald-600">접속 중</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+
+            html += '<button onclick="this.closest(\'.fixed\').remove()" class="mt-6 w-full py-3 bg-slate-800 text-white rounded-3xl font-semibold">닫기</button>';
+            html += '</div></div>';
+
+            document.body.insertAdjacentHTML('beforeend', html);
+        }
+
+        // 실시간 채팅 메시지를 UI에 추가하는 함수
+        function appendRealtimeChatMessage(message) {
+            const chatContainer = document.querySelector('#discussion .bg-slate-900');
+            if (!chatContainer) return;
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'text-emerald-300 mb-1';
+            msgDiv.innerHTML = `
+                <span class="text-emerald-500">[실시간]</span> 
+                ${message.content}
+                <span class="text-xs text-white/40 ml-2">${new Date(message.created_at).toLocaleTimeString()}</span>
+            `;
+            chatContainer.appendChild(msgDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // ============================================
+        // 동적 게시글 + 실시간 업데이트
+        // ============================================
+        function renderPosts(posts) {
+            const container = document.querySelector('#community .grid');
+            if (!container) return;
+            container.innerHTML = '';
+
+            posts.forEach(post => {
+                const postEl = createPostElement(post);
+                container.appendChild(postEl);
+            });
+        }
+
+        function createPostElement(post) {
+            const div = document.createElement('div');
+            div.className = 'post-card bg-white border border-slate-200 rounded-3xl p-6 card';
+            div.dataset.postId = post.id || Date.now();
+
+            const likeCount = post.like_count || 0;
+
+            div.innerHTML = `
+                <div class="flex items-center gap-x-3 mb-4">
+                    <div class="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-user text-orange-600"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold">${post.profiles?.nickname || '익명'} <span class="text-xs text-slate-400">· 방금 전</span></div>
+                    </div>
+                </div>
+                <div class="font-semibold mb-2">${post.title}</div>
+                <p class="text-sm text-slate-600 line-clamp-3">${post.content}</p>
+                
+                <div class="flex items-center justify-between mt-5 pt-4 border-t text-sm">
+                    <div class="flex items-center gap-x-4 text-slate-500">
+                        <button onclick="likePost(this)" class="flex items-center gap-x-1.5 hover:text-red-500 transition-colors">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="like-count">${likeCount}</span>
+                        </button>
+                        <button onclick="showComments(this)" class="flex items-center gap-x-1.5 hover:text-teal-600 transition-colors">
+                            <i class="fa-solid fa-comment"></i>
+                            <span>0</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+
+        function appendNewPost(post) {
+            const container = document.querySelector('#community .grid');
+            if (!container) return;
+            const postEl = createPostElement(post);
+            container.prepend(postEl);
+        }
+
+        function updatePostLikeCount(postId, newCount) {
+            const postCard = document.querySelector(`.post-card[data-post-id="${postId}"]`);
+            if (!postCard) return;
+            const countEl = postCard.querySelector('.like-count');
+            if (countEl) countEl.textContent = newCount;
+        }
+
+        // ============================================
+        // 초기화
+        // ============================================
+        function initialize() {
+            initTailwind();
+            initKeyboard();
+            
+            // Supabase 초기화 시도
+            initSupabase();
+
+            // Supabase가 연결되면 실제 데이터 로드 시도 + 실시간 구독 설정
+            if (supabaseClient) {
+                loadPostsFromSupabase().then(posts => {
+                    if (posts && posts.length > 0) {
+                        console.log('%c[Supabase] 게시글 로드 완료', 'color:#10b981', posts.length);
+                    }
+                });
+
+                // 실시간 구독 시작
+                setupRealtimeSubscriptions();
+            }
+
+            // Demo: Auto-increment some likes after 8 seconds (Supabase 미연동 시)
+            if (!supabaseClient) {
+                setTimeout(() => {
+                    const likeButtons = document.querySelectorAll('.post-card .fa-heart');
+                    if (likeButtons.length > 0) {
+                        likeButtons[0].parentElement.click();
+                    }
+                }, 8000);
+            }
+            
+            console.log('%c[파충규격 프로토타입] 초기화 완료. Supabase 연동 준비됨.', 'color:#64748b');
+        }
+        
+        window.onload = initialize;
+    </script>
+
+    <!-- Installation & Development Guide -->
+    <section class="bg-slate-900 text-white py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="px-4 py-1.5 bg-white/10 rounded-3xl text-sm font-semibold flex items-center gap-x-2">
+                        <i class="fa-solid fa-tools"></i>
+                        <span>1인 창업가용</span>
+                    </div>
+                    <h2 class="text-3xl font-bold tracking-tighter">설치 및 개발 가이드</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Local Use -->
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-7">
+                        <h3 class="font-bold text-xl mb-4 flex items-center gap-x-2">
+                            <i class="fa-solid fa-laptop text-emerald-400"></i>
+                            <span>로컬에서 사용하는 방법</span>
+                        </h3>
+                        <ol class="space-y-3 text-sm text-white/90 list-decimal list-inside">
+                            <li>이 HTML 파일을 다운로드합니다.</li>
+                            <li>브라우저(Chrome, Edge 등)에서 직접 열어주세요.</li>
+                            <li>모든 기능(좋아요, 구매 시뮬레이션, 모달)이 즉시 사용 가능합니다.</li>
+                            <li>투자자나 파트너에게 보여줄 때도 이 파일 하나로 충분합니다.</li>
+                        </ol>
+                        <div class="mt-4 text-xs text-white/60">※ localStorage가 지원되는 일반 브라우저에서는 체크 상태가 저장됩니다.</div>
+                    </div>
+                    
+                    <!-- Tech Stack Recommendation -->
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-7">
+                        <h3 class="font-bold text-xl mb-4 flex items-center gap-x-2">
+                            <i class="fa-solid fa-layer-group text-emerald-400"></i>
+                            <span>추천 기술 스택 (1인 최적화)</span>
+                        </h3>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <div class="font-semibold text-emerald-400">Frontend</div>
+                                <div class="text-white/80">이 HTML을 기반으로 Next.js 또는 Vite + Tailwind로 전환</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-emerald-400">Backend &amp; Database</div>
+                                <div class="text-white/80"><strong>Supabase</strong> (추천) 또는 Firebase — 인증, 실시간 DB, Storage 모두 무료로 시작 가능</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-emerald-400">결제</div>
+                                <div class="text-white/80"><strong>Toss Payments</strong> — 한국 최적화, 1인 사업자도 쉽게 연동</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-emerald-400">배포</div>
+                                <div class="text-white/80"><strong>Vercel</strong> 또는 <strong>Netlify</strong> — 무료 플랜으로 충분</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="mt-8 bg-white/5 border border-white/10 rounded-3xl p-7">
+                    <h3 class="font-bold text-xl mb-4">MVP 개발 우선순위 추천</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-white/10 rounded-2xl p-5">
+                            <div class="font-bold text-emerald-400 mb-2">Phase 1 (1~2주)</div>
+                            <ul class="space-y-1 text-white/80 text-xs">
+                                <li>• 랜딩페이지 + 얼리 액세스 신청</li>
+                                <li>• 기본 커뮤니티 게시판 (Supabase)</li>
+                                <li>• 로그인/회원가입</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-5">
+                            <div class="font-bold text-emerald-400 mb-2">Phase 2 (3~4주)</div>
+                            <ul class="space-y-1 text-white/80 text-xs">
+                                <li>• 표준 데이터 가이드 페이지</li>
+                                <li>• 제품 마켓 + Toss Payments 연동</li>
+                                <li>• 게시글 좋아요/댓글</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-5">
+                            <div class="font-bold text-emerald-400 mb-2">Phase 3 (이후)</div>
+                            <ul class="space-y-1 text-white/80 text-xs">
+                                <li>• 실시간 채팅 (Supabase Realtime)</li>
+                                <li>• 전문가 검증 시스템</li>
+                                <li>• 자사 사료 판매 페이지</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center text-xs text-white/50">
+                    이 프로토타입은 투자 유치 및 초기 검증용으로 제작되었습니다.<br>
+                    실제 서비스 개발이 필요하시면 언제든 컨설팅 요청해 주세요.
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
